@@ -39,7 +39,7 @@ def run_menu(items):
             elif choice == "5":
                 item = find_item(items, input("ID: "))
                 borrower = input("Borrower alias: ")
-                item.lend(borrower, item.today())
+                item.lend(borrower, date.today())
                 print(describe(item))
 
             elif choice == "6":
@@ -67,8 +67,22 @@ def run_menu(items):
 
 def main():
     try:
-        items = load.items()
+        items = load_items()
     except (OSError, ValueError, csv.Error) as error:
         print(f"Cannot load inventorr: {error}")
         return
     while True:
+        run_menu(items)
+
+        try: 
+            save_items(items)
+            break
+        except OSError as error:
+            print(f"Save failed: {error}")
+            print("Fix the file problem and choose 0 to try again")
+
+    print("Saved, Goodbye")
+
+
+if __name__ == "__main__":
+    main()
