@@ -1,6 +1,6 @@
 import csv
 from storage import load_items, save_items
-from datetime import date
+from datetime import date as calendar_date
 from inventory import add_item, describe, find_item
 
 def run_menu(items):
@@ -39,7 +39,7 @@ def run_menu(items):
             elif choice == "5":
                 item = find_item(items, input("ID: "))
                 borrower = input("Borrower alias: ")
-                item.lend(borrower, date.today())
+                item.lend(borrower, calendar_date.today())
                 print(describe(item))
 
             elif choice == "6":
