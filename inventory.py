@@ -1,7 +1,7 @@
 from equipment import Camera, Laptop
 
 
-def add_item(items, item_id, name):
+def add_item(items, kind, item_id, name):
     kind = kind.strip().lower()
 
     if kind == "laptop":
