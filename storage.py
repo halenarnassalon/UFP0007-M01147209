@@ -31,7 +31,6 @@ def save_items(items, path=DATA_FILE):
                 item.get_due()
             ])
 
-    # Replace the old CSV once all items have been saved.
     temp_file.replace(path)
 
 
