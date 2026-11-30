@@ -1,3 +1,5 @@
+import csv
+from storage import load_items, save_items
 from datetime import date
 from inventory import add_item, describe, find_item
 
@@ -47,7 +49,7 @@ def run_menu(items):
 
             elif choice == "7":
                 today = date.today()
-                found_overdue = false 
+                found_overdue = False 
 
                 for item in items.values():
                     if item.is_overdue(today):
@@ -62,3 +64,11 @@ def run_menu(items):
 
         except ValueError as error:
             print(error)
+
+def main():
+    try:
+        items = load.items()
+    except (OSError, ValueError, csv.Error) as error:
+        print(f"Cannot load inventorr: {error}")
+        return
+    while True:
