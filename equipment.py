@@ -52,7 +52,7 @@ class Equipment:
         due = start + timedelta(days=days)
         self.restore_loan(borrower, due)
 
-    def resturn_item(self):
+    def return_item(self):
         if self.__due is None:
             raise ValueError("Item is already available.")
         self.__borrower = ""
