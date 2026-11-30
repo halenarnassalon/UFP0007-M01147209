@@ -44,7 +44,7 @@ class Equipment:
         self.__borrower = borrower
         self.__due = due
 
-    def lend(self, borrower, due):
+    def lend(self, borrower, start):
         if type(start) is not date:
             raise ValueError("A start date is required.")
 
