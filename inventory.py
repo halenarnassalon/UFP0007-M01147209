@@ -36,4 +36,4 @@ def describe(item):
         status = f"On loan to {borrower}, due {due}"
 
     kind = type(item).__name__ 
-    return f"{item.get_item_id()} | {kind} | {item.get_item()} | {status}"
+    return f"{item.get_item_id()} | {kind} | {item.get_name()} | {status}"
