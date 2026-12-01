@@ -60,7 +60,7 @@ class Equipment:
 
     def is_overdue(self, today):
         if self.__due is None:
-            return false
+            return False
 
         return today > self.__due 
     
