@@ -48,8 +48,8 @@ def run_menu(items):
                 print(describe(item))
 
             elif choice == "7":
-                today = date.today()
-                found_overdue = False 
+                today = calendar_date.today()
+                found_overdue = False
 
                 for item in items.values():
                     if item.is_overdue(today):
